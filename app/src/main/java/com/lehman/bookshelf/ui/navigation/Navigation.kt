@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.*
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -15,6 +16,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.lehman.bookshelf.ui.navigation.route.*
+import com.lehman.bookshelf.ui.view.BrowseView
+import com.lehman.bookshelf.ui.view.CatalogView
+import com.lehman.bookshelf.ui.viewmodel.search.ViewModelBrowse
+import com.lehman.bookshelf.ui.viewmodel.shelf.ViewModelCatalog
+
 @Composable
 fun AppNavSystem(viewModelFactory: ViewModelProvider.Factory) {
     val navController = rememberNavController()
@@ -57,11 +63,11 @@ private fun AppNavBar(navCtrl: NavHostController, currentDest: NavDestination?) 
 }
 private fun NavGraphBuilder.navigateBrowse(factory: ViewModelProvider.Factory) {
     composable<RouteBrowse>{
-
+        BrowseView(viewModel = viewModel<ViewModelBrowse>(factory = factory))
     }
 }
 private fun NavGraphBuilder.navigateCatalog(factory: ViewModelProvider.Factory) {
     composable<RouteCatalog> {
-
+        CatalogView(viewModel = viewModel<ViewModelCatalog>(factory = factory))
     }
 }

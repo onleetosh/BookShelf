@@ -1,4 +1,4 @@
-package com.lehman.bookshelf
+package com.lehman.bookshelf.repository
 
 import com.lehman.bookshelf.model.Book
 import com.lehman.bookshelf.model.repository.BookList
@@ -34,7 +34,9 @@ class FakeRepository : BookRepository {
 
     override suspend fun updateBook(book: Book) {
         collection.update { books ->
-            if (books.any { it.id == book.id}) books else books + book
+            books.map { existing ->
+                if (existing.id == book.id) book else existing
+            }
         }
     }
 }

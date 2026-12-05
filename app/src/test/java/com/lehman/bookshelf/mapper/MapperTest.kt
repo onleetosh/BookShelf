@@ -1,11 +1,10 @@
-package com.lehman.bookshelf
+package com.lehman.bookshelf.mapper
 
 import com.lehman.bookshelf.model.Book
 import com.lehman.bookshelf.model.data.db.Entity
 import com.lehman.bookshelf.model.data.mapper.toDomain
 import com.lehman.bookshelf.model.data.mapper.toEntity
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
+import org.junit.Assert
 import org.junit.Test
 
 class MapperTest {
@@ -25,7 +24,7 @@ class MapperTest {
             coverUrl = null,
             isCompleted = true
         )
-        assertEquals(arranged, actual.toDomain())
+        Assert.assertEquals(arranged, actual.toDomain())
     }
 
     @Test
@@ -44,7 +43,7 @@ class MapperTest {
             coverUrl = null,
             isCompleted = false
         )
-        assertEquals(arranged, act.toDomain())
+        Assert.assertEquals(arranged, act.toDomain())
     }
 
     @Test
@@ -63,7 +62,7 @@ class MapperTest {
             coverUrl = null,
             isCompleted = true
         )
-        assertNotEquals(arranged, act.toDomain())
+        Assert.assertNotEquals(arranged, act.toDomain())
     }
     @Test
     fun domainToEntity_notCompleted() {
@@ -81,7 +80,7 @@ class MapperTest {
             coverUrl = null,
             isCompleted = false
         )
-        assertEquals(arranged, act.toEntity())
+        Assert.assertEquals(arranged, act.toEntity())
     }
     @Test
     fun domainToEntity_isCompleted() {
@@ -99,7 +98,7 @@ class MapperTest {
             coverUrl = null,
             isCompleted = true
         )
-        assertEquals(arranged, act.toEntity())
+        Assert.assertEquals(arranged, act.toEntity())
     }
     @Test
     fun domainToEntity_incorrectMapping() {
@@ -117,6 +116,6 @@ class MapperTest {
             coverUrl = null,
             isCompleted = true
         )
-        assertNotEquals(arranged, act.toEntity())
+        Assert.assertNotEquals(arranged, act.toEntity())
     }
 }

@@ -43,7 +43,7 @@ class ViewModelBrowseTest {
             assertEquals(UiStateBrowse.Loading, viewModel.uiState.value)
             runCurrent()
             assertEquals(
-                UiStateBrowse.Success(books = listOf(book), count = 1),
+                UiStateBrowse.Success(catalog = listOf(book), count = 1),
                 viewModel.uiState.value
             )
             assertEquals(listOf("One Piece" to 1), repo.lookupRequests)
@@ -66,7 +66,7 @@ class ViewModelBrowseTest {
             viewModel.retry()
             runCurrent()
             assertEquals(
-                UiStateBrowse.Success(books = listOf(book), count = 1),
+                UiStateBrowse.Success(catalog = listOf(book), count = 1),
                 viewModel.uiState.value
             )
             assertEquals(listOf("Naruto" to 1, "Naruto" to 1), repo.lookupRequests)
@@ -90,7 +90,7 @@ class ViewModelBrowseTest {
             viewModel.loadMore()
             runCurrent()
             assertEquals(
-                UiStateBrowse.Success(books = listOf(firstBook, secondBook), count = 2),
+                UiStateBrowse.Success(catalog = listOf(firstBook, secondBook), count = 2),
                 viewModel.uiState.value
             )
             assertEquals(listOf("One Piece" to 1, "One Piece" to 2), repository.lookupRequests)

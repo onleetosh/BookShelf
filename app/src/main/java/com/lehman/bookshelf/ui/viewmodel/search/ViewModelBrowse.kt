@@ -48,7 +48,7 @@ class ViewModelBrowse(private val repo: BookRepository) : ViewModel() {
                 currentPage = nextPage
                 val currentState = _uiState.value as? UiStateBrowse.Success ?: return@launch
                 _uiState.value = currentState.copy(
-                    books = (currentState.books + nextResult.books).distinctBy { it.id },
+                    catalog = (currentState.catalog + nextResult.books).distinctBy { it.id },
                     count = maxOf(currentState.count, nextResult.count),
                     isLoadingMore = false,
                     loadMoreError = null
@@ -70,7 +70,7 @@ class ViewModelBrowse(private val repo: BookRepository) : ViewModel() {
                 val result = repo.lookupBook(query)
                 currentPage = 1
                 _uiState.value = UiStateBrowse.Success(
-                    books = result.books,
+                    catalog = result.books,
                     count = result.count
                 )
             } catch (e: CancellationException) {

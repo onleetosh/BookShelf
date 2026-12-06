@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.sp
 import com.lehman.bookshelf.R
 import com.lehman.bookshelf.model.Book
 import com.lehman.bookshelf.ui.view.component.BookCover
@@ -118,6 +119,7 @@ private fun BrowseResults(
                 1,
                 state.catalog.size,
                 state.count),
+            fontSize = 22.sp,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
@@ -171,6 +173,7 @@ private fun BrowseResultsCard(book: Book, isSaved: Boolean, onAdd: () -> Unit) {
                 Text(
                     book.title,
                     style = MaterialTheme.typography.titleMedium,
+                    fontSize = 22.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -178,6 +181,7 @@ private fun BrowseResultsCard(book: Book, isSaved: Boolean, onAdd: () -> Unit) {
                     book.author,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 20.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -186,10 +190,10 @@ private fun BrowseResultsCard(book: Book, isSaved: Boolean, onAdd: () -> Unit) {
                     FilledTonalButton(onClick = {}, enabled = false) {
                         Icon(Icons.Filled.Check, contentDescription = null)
                         Spacer(Modifier.width(4.dp))
-                        Text(stringResource(R.string.save_to))
+                        Text(stringResource(R.string.save_to), fontSize = 15.sp)
                     }
                 } else {
-                    Button(onClick = onAdd) { Text(stringResource(R.string.add_to)) }
+                    Button(onClick = onAdd) { Text(stringResource(R.string.add_to), fontSize = 15.sp) }
                 }
             }
         }
@@ -204,7 +208,7 @@ private fun BrowseField(
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
-        label = { Text(stringResource(R.string.search_prompt)) },
+        label = { Text(stringResource(R.string.search_prompt), fontSize = 20.sp) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearch() }),

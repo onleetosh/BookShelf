@@ -19,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.sp
 import com.lehman.bookshelf.R
 import com.lehman.bookshelf.ui.navigation.route.*
 import com.lehman.bookshelf.ui.view.BrowseView
@@ -65,7 +66,7 @@ private fun AppNavBar(navCtrl: NavHostController, currentDest: NavDestination?, 
                     }
                 },
                 icon = { Icon(tab.icon, contentDescription = null) },
-                label = { Text(tab.label) }
+                label = { Text(tab.label, fontSize = 20.sp) }
             )
         }
     }

@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lehman.bookshelf.R
 import com.lehman.bookshelf.model.Book
@@ -80,13 +81,15 @@ private fun BookDetails(book: Book) {
     Text(
         text = book.title,
         style = MaterialTheme.typography.titleMedium,
+        fontSize = 22.sp,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
     )
     Text(
-        text = book.title,
+        text = book.author,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontSize = 20.sp,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -98,6 +101,7 @@ private fun ToggleStatus(isCompleted: Boolean, onToggleRead: (Boolean) -> Unit) 
         Spacer(Modifier.width(8.dp))
         Text(
             text = stringResource(if (isCompleted) R.string.status_done else R.string.status_reading),
+            fontSize = 20.sp,
             style = MaterialTheme.typography.labelLarge
         )
     }

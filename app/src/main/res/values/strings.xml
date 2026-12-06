@@ -13,4 +13,10 @@
     <string name="status_done">Done</string>
     <string name="status_reading">Reading</string>
     <string name="cover">"Cover of %1$s"</string>
+    <string name="search_icon">"Search"</string>
+    <string name="loading">"Load more"</string>
+    <plurals name="result_count">
+        <item quantity="one">%1$d-%2$d of %3$d result</item>
+        <item quantity="other">%1$d-%2$d of %3$d results</item>
+    </plurals>
 </resources>

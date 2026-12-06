@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -111,8 +112,12 @@ private fun BrowseResults(
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         Text(
-            text = "1-${state.catalog.size} of ${state.count} " +
-                    if (state.count == 1) "result" else "results",
+            text = pluralStringResource(
+                id= R.plurals.result_count,
+                count = state.count,
+                1,
+                state.catalog.size,
+                state.count),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
@@ -143,7 +148,10 @@ private fun BrowseResults(
                                 )
                             }
                             Button(onClick = onLoadMore) {
-                                Text(if (state.loadMoreError == null) "Load more" else "Retry")
+                                Text(
+                                    if (state.loadMoreError == null) stringResource(R.string.loading)
+                                    else stringResource(R.string.retry)
+                                )
                             }
                         }
                     }
@@ -202,7 +210,9 @@ private fun BrowseField(
         keyboardActions = KeyboardActions(onSearch = { onSearch() }),
         trailingIcon = {
             IconButton(onClick = onSearch) {
-                Icon(Icons.Filled.Search, contentDescription = "Search")
+                Icon(Icons.Filled.Search,
+                    contentDescription = stringResource(R.string.search_icon)
+                )
             }
         },
         modifier = Modifier.fillMaxWidth().padding(16.dp),

@@ -23,9 +23,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.lehman.bookshelf.R
 import com.lehman.bookshelf.model.Book
 import com.lehman.bookshelf.ui.view.component.BookCover
 import com.lehman.bookshelf.ui.viewmodel.shelf.ViewModelCatalog
@@ -35,7 +37,7 @@ fun CatalogView(viewModel: ViewModelCatalog, modifier: Modifier = Modifier) {
     val catalog by viewModel.bookList.collectAsStateWithLifecycle()
 
     if (catalog.isEmpty()) {
-        CenteredMessage("Browse Open Library \n\"Add to Catalog\"")
+        CenteredMessage(stringResource(R.string.center_msg_emp))
         return
     }
     LazyColumn(
@@ -94,12 +96,17 @@ private fun ToggleStatus(isCompleted: Boolean, onToggleRead: (Boolean) -> Unit) 
     Row(verticalAlignment = Alignment.CenterVertically) {
         Switch(checked = isCompleted, onCheckedChange = onToggleRead)
         Spacer(Modifier.width(8.dp))
-        Text(if (isCompleted) "Done" else "Reading", style = MaterialTheme.typography.labelLarge,)
+        Text(
+            text = stringResource(if (isCompleted) R.string.status_done else R.string.status_reading),
+            style = MaterialTheme.typography.labelLarge
+        )
     }
 }
 @Composable
 private fun RemoveBook(title: String, onDelete:() -> Unit) {
     IconButton(onClick = onDelete) {
-        Icon(Icons.Filled.Delete, contentDescription = "Remove $title from library")
+        Icon(Icons.Filled.Delete,
+            contentDescription = stringResource(R.string.remove_book_desc, title)
+        )
     }
 }

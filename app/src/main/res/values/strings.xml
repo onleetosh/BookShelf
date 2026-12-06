@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">BookShelf</string>
+    <string name="browse">Browse</string>
+    <string name="catalog">Catalog</string>
+    <string name="search_prompt">Search by Title / Author</string>
+    <string name="center_msg_idle">Explore the Open Library."</string>
+    <string name="center_msg_res">No Books were Found"</string>
+    <string name="center_msg_emp">Browse Open Library\n"Add to Catalog"</string>
+    <string name="remove_book_desc">Remove %1$s from library</string>
+    <string name="save_to">Saved to Catalog</string>
+    <string name="add_to">Add to Catalog</string>
+    <string name="retry">Retry</string>
+    <string name="status_done">Done</string>
+    <string name="status_reading">Reading</string>
+    <string name="cover">"Cover of %1$s"</string>
 </resources>

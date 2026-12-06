@@ -38,6 +38,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.lehman.bookshelf.R
 import com.lehman.bookshelf.model.Book
 import com.lehman.bookshelf.ui.view.component.BookCover
 import com.lehman.bookshelf.ui.viewmodel.search.UiStateBrowse
@@ -82,12 +84,12 @@ private fun BrowseStateContent(
     onRetry: () -> Unit
 ) {
     when (val state = state) {
-        UiStateBrowse.Idle -> CenteredMessage("Explore the Open Library.")
+        UiStateBrowse.Idle -> CenteredMessage(stringResource(R.string.center_msg_idle))
         UiStateBrowse.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
         }
         is UiStateBrowse.Success -> if (state.catalog.isEmpty()) {
-            CenteredMessage("No Books were Found")
+            CenteredMessage(stringResource(R.string.center_msg_res))
         } else {
             BrowseResults(
                 state = state,
@@ -176,10 +178,10 @@ private fun BrowseResultsCard(book: Book, isSaved: Boolean, onAdd: () -> Unit) {
                     FilledTonalButton(onClick = {}, enabled = false) {
                         Icon(Icons.Filled.Check, contentDescription = null)
                         Spacer(Modifier.width(4.dp))
-                        Text("Saved to Catalog")
+                        Text(stringResource(R.string.save_to))
                     }
                 } else {
-                    Button(onClick = onAdd) { Text("Add to Catalog") }
+                    Button(onClick = onAdd) { Text(stringResource(R.string.add_to)) }
                 }
             }
         }
@@ -194,7 +196,7 @@ private fun BrowseField(
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
-        label = { Text("Search by Title / Author") },
+        label = { Text(stringResource(R.string.search_prompt)) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearch() }),
@@ -236,7 +238,7 @@ private fun ErrorBanner(msg: String, onRetry: () -> Unit) {
         ) {
             Text(msg, modifier = Modifier.weight(1f))
             Spacer(Modifier.width(8.dp))
-            Button(onClick = onRetry) { Text("Retry") }
+            Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
         }
     }
 }

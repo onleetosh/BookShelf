@@ -151,7 +151,7 @@ private fun BrowseResults(
                             }
                             Button(onClick = onLoadMore) {
                                 Text(
-                                    if (state.loadMoreError == null) stringResource(R.string.loading)
+                                    if (state.loadMoreError == null) stringResource(R.string.load_more)
                                     else stringResource(R.string.retry)
                                 )
                             }
